@@ -6,7 +6,9 @@ RU Events is a campus event finder with registrations. Student organizations pos
 
 **Who it is for:** students looking for events, and the student organizations that host them and need a headcount.
 
-**Live site:** see the Canvas submission for the public URL. No login is needed; every page is public.
+**Live site:** https://ru-events-one.vercel.app (no login needed; every page is public, so there are no demo accounts)
+
+**Repository:** https://github.com/snp2313-stack/ru-events
 
 ---
 
@@ -81,7 +83,7 @@ python manage.py test events  # 9 automated tests
 ```
 
 ## Deployment
-- **Database:** Neon PostgreSQL. Tables were created from the Django migrations; `schema.sql` is the exported schema.
+- **Database:** Neon PostgreSQL. The schema comes from the Django migrations (`schema.sql` is the export); tables and demo data were loaded once in the Neon SQL editor.
 - **App:** Vercel (`vercel.json` routes every request to `config/wsgi.py`). Environment variables in Vercel: `DATABASE_URL`, `SECRET_KEY`. `DEBUG` is not set there, so it is off.
 
 ## Project files
