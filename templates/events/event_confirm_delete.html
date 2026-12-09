@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Delete event{% endblock %}
+{% block content %}
+<div class="card card-body shadow-sm" style="max-width: 560px">
+  <h1 class="h4">Delete “{{ event.title }}”?</h1>
+  <p>This also removes its {{ event.registered_count }} registration{{ event.registered_count|pluralize }}. This cannot be undone.</p>
+  <form method="post" class="d-flex gap-2">{% csrf_token %}
+    <button class="btn btn-danger">Yes, delete</button>
+    <a class="btn btn-outline-secondary" href="{% url 'event_detail' event.pk %}">Keep it</a>
+  </form>
+</div>
+{% endblock %}

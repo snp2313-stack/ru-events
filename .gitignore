@@ -1,0 +1,7 @@
+.env
+__pycache__/
+*.pyc
+staticfiles/
+.vercel
+db.sqlite3
+.DS_Store

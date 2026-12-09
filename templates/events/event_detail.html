@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ event.title }}{% endblock %}
+{% block content %}
+<a href="{% url 'event_list' %}" class="small">&larr; All events</a>
+<div class="row mt-2 g-4">
+  <div class="col-lg-7">
+    <span class="badge text-bg-secondary">{{ event.category.name }}</span>
+    <h1 class="h3 mt-2">{{ event.title }}</h1>
+    <p class="text-muted">Hosted by <a href="{% url 'organization_list' %}">{{ event.organization.name }}</a> · {{ event.organization.contact_email }}</p>
+    <p>{{ event.description|linebreaksbr }}</p>
+    <table class="table table-sm w-auto">
+      <tr><th>When</th><td>{{ event.start_time|date:"l, F j, Y · g:i A" }} – {{ event.end_time|date:"g:i A" }}</td></tr>
+      <tr><th>Where</th><td>{{ event.venue.name }}, {{ event.venue.campus }} campus</td></tr>
+      <tr><th>Seats</th><td>{{ event.registered_count }} registered · {{ event.seats_left }} left of {{ event.capacity }}</td></tr>
+    </table>
+    <a href="{% url 'event_update' event.pk %}" class="btn btn-outline-dark btn-sm">Edit</a>
+    <a href="{% url 'event_delete' event.pk %}" class="btn btn-outline-danger btn-sm">Delete</a>
+  </div>
+  <div class="col-lg-5">
+    <div class="card shadow-sm mb-3"><div class="card-body">
+      <h2 class="h5">Register a student</h2>
+      {% if event.seats_left == 0 %}
+        <p class="text-danger mb-0">This event is full.</p>
+      {% else %}
+      <form method="post" action="{% url 'event_register' event.pk %}" class="d-flex gap-2">
+        {% csrf_token %}
+        {{ form.student }}
+        <button class="btn btn-ru text-nowrap">Register</button>
+      </form>
+      {% endif %}
+    </div></div>
+    <div class="card shadow-sm"><div class="card-body">
+      <h2 class="h5">Who's going ({{ registrations|length }})</h2>
+      <ul class="list-group list-group-flush">
+        {% for r in registrations %}
+        <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+          <span><a href="{% url 'student_detail' r.student.pk %}">{{ r.student }}</a> <small class="text-muted">{{ r.student.major }} '{{ r.student.class_year|stringformat:"d"|slice:"2:" }}</small></span>
+          <form method="post" action="{% url 'registration_cancel' r.pk %}">{% csrf_token %}<button class="btn btn-link btn-sm text-danger p-0">Cancel</button></form>
+        </li>
+        {% empty %}<li class="list-group-item px-0 text-muted">No one yet.</li>{% endfor %}
+      </ul>
+    </div></div>
+  </div>
+</div>
+{% endblock %}

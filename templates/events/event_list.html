@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Events{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Find something to do on campus</h1>
+  <a href="{% url 'event_create' %}" class="btn btn-ru">+ Post an event</a>
+</div>
+<form class="row g-2 mb-4" method="get">
+  <div class="col-md-5"><input class="form-control" name="q" value="{{ q }}" placeholder="Search events or organizations"></div>
+  <div class="col-md-3">
+    <select class="form-select" name="category">
+      <option value="">All categories</option>
+      {% for c in categories %}<option value="{{ c.id }}" {% if category == c.id|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-md-2">
+    <select class="form-select" name="show">
+      <option value="upcoming" {% if show == "upcoming" %}selected{% endif %}>Upcoming</option>
+      <option value="all" {% if show == "all" %}selected{% endif %}>All dates</option>
+    </select>
+  </div>
+  <div class="col-md-2"><button class="btn btn-outline-dark w-100">Filter</button></div>
+</form>
+<p class="text-muted small">{{ events|length }} event{{ events|length|pluralize }}</p>
+<div class="row g-3">
+  {% for e in events %}
+  <div class="col-md-6 col-lg-4">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body">
+        <span class="badge text-bg-secondary mb-2">{{ e.category.name }}</span>
+        <h5 class="card-title"><a href="{% url 'event_detail' e.pk %}" class="text-decoration-none text-dark">{{ e.title }}</a></h5>
+        <p class="card-text small text-muted mb-1">{{ e.organization.name }}</p>
+        <p class="card-text small mb-1">{{ e.start_time|date:"D, M j · g:i A" }}</p>
+        <p class="card-text small mb-2">{{ e.venue.name }}, {{ e.venue.campus }}</p>
+        {% if e.seats_left == 0 %}<span class="badge text-bg-danger">Full</span>
+        {% else %}<span class="badge text-bg-success">{{ e.seats_left }} of {{ e.capacity }} seats left</span>{% endif %}
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>No events match. <a href="{% url 'event_list' %}?show=all">Show all events</a></p>
+  {% endfor %}
+</div>
+{% endblock %}

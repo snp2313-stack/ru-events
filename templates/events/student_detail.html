@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ student }}{% endblock %}
+{% block content %}
+<a href="{% url 'student_list' %}" class="small">&larr; All students</a>
+<h1 class="h3 mt-2">{{ student }}</h1>
+<p class="text-muted">{{ student.major }} · Class of {{ student.class_year }} · {{ student.email }}</p>
+<h2 class="h5 mt-4">Registered events</h2>
+<table class="table bg-white shadow-sm">
+  <thead><tr><th>Event</th><th>When</th><th>Where</th><th>Registered</th></tr></thead>
+  <tbody>
+  {% for r in registrations %}
+    <tr><td><a href="{% url 'event_detail' r.event.pk %}">{{ r.event.title }}</a></td><td>{{ r.event.start_time|date:"M j, g:i A" }}</td><td>{{ r.event.venue }}</td><td>{{ r.registered_at|date:"M j" }}</td></tr>
+  {% empty %}<tr><td colspan="4" class="text-muted">Not registered for any events yet.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

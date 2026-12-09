@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Dashboard</h1>
+<div class="row g-3 mb-4">
+  {% for label, value in totals.items %}
+  <div class="col-6 col-md-3"><div class="card card-body shadow-sm text-center">
+    <div class="stat">{{ value }}</div><div class="text-muted text-capitalize">{{ label }}</div>
+  </div></div>
+  {% endfor %}
+</div>
+<div class="row g-4">
+  <div class="col-lg-7"><div class="card card-body shadow-sm">
+    <h2 class="h5">Registrations by category</h2>
+    <table class="table table-sm align-middle mb-0">
+      <thead><tr><th>Category</th><th>Events</th><th>Registrations</th><th style="width:35%"></th><th>Avg. fill</th></tr></thead>
+      <tbody>
+      {% for r in category_rows %}
+        <tr><td>{{ r.name }}</td><td>{{ r.events }}</td><td>{{ r.registrations }}</td>
+            <td><div class="bar" style="width: {% widthratio r.registrations max_cat 100 %}%"></div></td>
+            <td>{{ r.avg_fill|floatformat:0 }}%</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div></div>
+  <div class="col-lg-5"><div class="card card-body shadow-sm">
+    <h2 class="h5">Most popular events</h2>
+    <ol class="mb-0">
+      {% for e in top_events %}<li><a href="{% url 'event_detail' e.pk %}">{{ e.title }}</a> <span class="text-muted small">— {{ e.num_registrations }} registered</span></li>{% endfor %}
+    </ol>
+  </div></div>
+  <div class="col-lg-6"><div class="card card-body shadow-sm">
+    <h2 class="h5">By campus</h2>
+    <table class="table table-sm mb-0">
+      <thead><tr><th>Campus</th><th>Events</th><th>Seats offered</th><th>Seats taken</th></tr></thead>
+      <tbody>{% for c in by_campus %}<tr><td>{{ c.venue__campus }}</td><td>{{ c.num_events }}</td><td>{{ c.seats }}</td><td>{{ c.taken }}</td></tr>{% endfor %}</tbody>
+    </table>
+  </div></div>
+  <div class="col-lg-6"><div class="card card-body shadow-sm">
+    <h2 class="h5">By month</h2>
+    <table class="table table-sm mb-0">
+      <thead><tr><th>Month</th><th>Events</th><th>Registrations</th></tr></thead>
+      <tbody>{% for m in by_month %}<tr><td>{{ m.month|date:"F Y" }}</td><td>{{ m.num_events }}</td><td>{{ m.registrations }}</td></tr>{% endfor %}</tbody>
+    </table>
+  </div></div>
+  <div class="col-lg-6"><div class="card card-body shadow-sm">
+    <h2 class="h5">Most active majors</h2>
+    <table class="table table-sm mb-0">
+      <thead><tr><th>Major</th><th>Students</th><th>Registrations</th></tr></thead>
+      <tbody>{% for m in by_major %}<tr><td>{{ m.major }}</td><td>{{ m.num_students }}</td><td>{{ m.num_registrations }}</td></tr>{% endfor %}</tbody>
+    </table>
+  </div></div>
+</div>
+{% endblock %}

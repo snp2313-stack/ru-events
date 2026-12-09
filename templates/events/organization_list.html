@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Organizations{% endblock %}
+{% block content %}
+<h1 class="h3">Student organizations</h1>
+<table class="table bg-white shadow-sm mt-3">
+  <thead><tr><th>Organization</th><th>Contact</th><th>Events hosted</th><th>Total registrations</th></tr></thead>
+  <tbody>
+  {% for o in orgs %}
+    <tr><td>{{ o.name }}</td><td>{{ o.contact_email }}</td><td>{{ o.num_events }}</td><td>{{ o.num_registrations }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

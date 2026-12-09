@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}RU Events{% endblock %} · RU Events</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root { --ru: #cc0033; }
+    .navbar { background: var(--ru); }
+    .btn-ru { background: var(--ru); color: #fff; } .btn-ru:hover { background: #a3002a; color: #fff; }
+    .stat { font-size: 2rem; font-weight: 700; color: var(--ru); }
+    .bar { height: 10px; background: var(--ru); border-radius: 5px; }
+  </style>
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-md navbar-dark mb-4">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="{% url 'event_list' %}">RU Events</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="{% url 'event_list' %}">Events</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'event_create' %}">Post an event</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'student_list' %}">Students</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'organization_list' %}">Organizations</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'dashboard' %}">Dashboard</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<main class="container pb-5">
+  {% for m in messages %}
+    <div class="alert alert-{% if m.tags == 'error' %}danger{% else %}{{ m.tags }}{% endif %} alert-dismissible fade show">
+      {{ m }}<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  {% endfor %}
+  {% block content %}{% endblock %}
+</main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

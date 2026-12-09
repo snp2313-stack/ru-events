@@ -1,0 +1,63 @@
+digraph ER {
+  graph [rankdir=LR, fontname="Helvetica", label="RU Events — ER diagram (crow's foot; PK = primary key, FK = foreign key)", labelloc=t, fontsize=18, nodesep=0.6, ranksep=1.1, pad=0.4];
+  node [shape=plain, fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10, color="#444444"];
+
+  category [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#cc0033"><font color="white"><b>category</b></font></td></tr>
+    <tr><td align="left"><b>PK</b> id</td></tr>
+    <tr><td align="left">name  <i>UNIQUE</i></td></tr></table>>];
+
+  venue [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#cc0033"><font color="white"><b>venue</b></font></td></tr>
+    <tr><td align="left"><b>PK</b> id</td></tr>
+    <tr><td align="left">name</td></tr>
+    <tr><td align="left">campus</td></tr>
+    <tr><td align="left">room_capacity  <i>CHECK &gt; 0</i></td></tr>
+    <tr><td align="left"><i>UNIQUE (name, campus)</i></td></tr></table>>];
+
+  organization [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#cc0033"><font color="white"><b>organization</b></font></td></tr>
+    <tr><td align="left"><b>PK</b> id</td></tr>
+    <tr><td align="left">name  <i>UNIQUE</i></td></tr>
+    <tr><td align="left">contact_email  <i>UNIQUE</i></td></tr></table>>];
+
+  event [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#cc0033"><font color="white"><b>event</b>  (core record)</font></td></tr>
+    <tr><td align="left"><b>PK</b> id</td></tr>
+    <tr><td align="left">title</td></tr>
+    <tr><td align="left">description</td></tr>
+    <tr><td align="left"><b>FK</b> organization_id</td></tr>
+    <tr><td align="left"><b>FK</b> venue_id</td></tr>
+    <tr><td align="left"><b>FK</b> category_id</td></tr>
+    <tr><td align="left">start_time  <i>(indexed)</i></td></tr>
+    <tr><td align="left">end_time  <i>CHECK &gt; start_time</i></td></tr>
+    <tr><td align="left">capacity  <i>CHECK &gt; 0</i></td></tr>
+    <tr><td align="left">seats_left  <i>CHECK 0..capacity</i></td></tr></table>>];
+
+  student [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#cc0033"><font color="white"><b>student</b></font></td></tr>
+    <tr><td align="left"><b>PK</b> id</td></tr>
+    <tr><td align="left">first_name</td></tr>
+    <tr><td align="left">last_name</td></tr>
+    <tr><td align="left">email  <i>UNIQUE</i></td></tr>
+    <tr><td align="left">major</td></tr>
+    <tr><td align="left">class_year  <i>CHECK 2020..2035</i></td></tr></table>>];
+
+  registration [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#cc0033"><font color="white"><b>registration</b></font></td></tr>
+    <tr><td align="left"><b>PK</b> id</td></tr>
+    <tr><td align="left"><b>FK</b> student_id</td></tr>
+    <tr><td align="left"><b>FK</b> event_id</td></tr>
+    <tr><td align="left">registered_at</td></tr>
+    <tr><td align="left"><i>UNIQUE (student_id, event_id)</i></td></tr></table>>];
+
+  edge [dir=both, arrowtail=teetee, arrowhead=crowodot];
+  organization -> event [label="hosts"];
+  venue -> event [label="held at"];
+  category -> event [label="classifies"];
+  event -> registration [label="has"];
+  student -> registration [label="makes"];
+  {rank=same; organization; venue; category}
+  {rank=same; event; student}
+}
