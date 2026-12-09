@@ -99,8 +99,6 @@ schema.sql         database schema
 docs/              ER diagram
 ```
 
-## How AI was used
-We used Claude (Anthropic) to help build this project. It helped write the Django models, views, forms, templates and seed data, generate the ER diagram from the schema, and draft this README and the slides. We reviewed, ran and tested the code ourselves (`python manage.py test events`), and we are responsible for it and can explain how each part works.
 
 ## Team contribution summary
 <!-- One paragraph per member on what they built. -->
